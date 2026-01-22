@@ -1,14 +1,24 @@
 import store from '../store'
 import { SERVER } from '../../config/global'
 
-export const getAllTasks = async (userId, projectId) => {
+export const getAllTasks = async (userId, projectId,
+  // Simple
+  {
+    sortField = '',
+    sortOrder = ''
+  }
+) => {
   const token = store.getState().user.data.token
+  // Simple
+  const url = `${SERVER}/api/users/${userId}/projects/${projectId}/tasks` +
+    `?sortField=${sortField || ''}` +
+    `&sortOrder=${sortOrder || ''}`
 
   return {
     type: 'GET_ALL_TASKS',
     payload: async () => {
       const response = await fetch(
-        `${SERVER}/api/users/${userId}/projects/${projectId}/tasks`,
+        url,
         {
           headers: {
             authorization: token

@@ -6,7 +6,8 @@ import { updateTask, deleteTask } from '../../../stores/actions/task-actions'
 // selectors
 const userIdSelector = state => state.user.data.id
 
-const Task = ({ task }) => {
+// React
+const Task = ({ task, isSelected, onSelect, onDeselect }) => {
   const [isEditing, setIsEditing] = useState(false)
   const [title, setTitle] = useState(task.title)
   const [description, setDescription] = useState(task.description)
@@ -79,6 +80,14 @@ const Task = ({ task }) => {
                       >
                         Details
                       </button>
+                    </td>
+                    // React
+                    <td>
+                      {!isSelected ? (
+                        <button onClick={onSelect}>Select</button>
+                      ) : (
+                        <button onClick={onDeselect}>Deselect</button>
+                      )}
                     </td>
                   </>
                   )

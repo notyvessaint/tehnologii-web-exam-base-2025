@@ -12,6 +12,10 @@ const getAllTasksForProject = async (req, res, next) => {
       	projectId: req.params.pid
      	}
     }
+    // Simple
+    if (req.query.sortField && req.query.sortOrder) {
+      query.order = [[req.query.sortField, req.query.sortOrder]]
+    }
     const count = await models.Task.count({
       ...filterQuery,
       include: {
@@ -140,7 +144,6 @@ const deleteOwnedTaskForProject = async (req, res, next) => {
   }
 }
 
-
 const assignTaskToUser = async (req, res, next) => {
   try {
     const task = await models.Task.findOne({
@@ -191,12 +194,72 @@ const updateAssignedTaskStatus = async (req, res, next) => {
   }
 }
 
+// REST
+const deleteOwnedTasksForProject = async (req, res, next) => {
+  try {
+    const raw = req.query.ids
+
+    if (!raw) {
+      return res.status(400).json({ message: 'nothing to delete' })
+    }
+
+    const ids = String(raw)
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+
+    if (ids.length === 0) {
+      return res.status(400).json({ message: 'nothing to delete' })
+    }
+
+    if (!ids.every(id => /^\d+$/.test(id))) {
+      return res.status(400).json({ message: 'invalid ids' })
+    }
+
+    const taskIds = [...new Set(ids.map(Number))]
+    const results = []
+
+    for (const tid of taskIds) {
+      const task = await models.Task.findOne({
+        where: { id: tid, projectId: req.params.pid }
+      })
+
+      if (!task) {
+        results.push({ id: tid, status: 'not found' })
+        continue
+      }
+
+      const permission = await models.Permission.findOne({
+        where: {
+          forResource: tid,
+          forUser: req.params.uid,
+          type: 'task'
+        }
+      })
+
+      if (!permission) {
+        results.push({ id: tid, status: 'not found' })
+        continue
+      }
+
+      await permission.destroy()
+      await task.destroy()
+      results.push({ id: tid, status: 'deleted' })
+    }
+
+    return res.status(202).json({ results })
+  } catch (err) {
+    next(err)
+  }
+}
+
 export default {
   getAllTasksForProject,
   getOneTaskForProject,
   createOwnedTaskForProject,
   updateOwnedTaskForProject,
   deleteOwnedTaskForProject,
+  deleteOwnedTasksForProject,
   assignTaskToUser,
   updateAssignedTaskStatus
 }
