@@ -50,3 +50,34 @@ export const logout = async () => {
     }
   }
 }
+
+// REACT
+export const getAllUsers = async ({
+  pageNumber = "",
+  pageSize = ""
+} = {}) => {
+  const token = store.getState().user.data.token;
+
+  const url =
+    `${SERVER}/api/admin/users` +
+    `?pageSize=${pageSize || ""}` +
+    `&pageNumber=${pageNumber === "" ? 0 : pageNumber}`;
+
+  return {
+    type: "GET_ALL_USERS",
+    payload: async () => {
+      const response = await fetch(url, {
+        headers: {
+          authorization: token
+        }
+      });
+
+      if (!response.ok) {
+        throw response;
+      }
+
+      // expected: { data, count }
+      return response.json();
+    }
+  };
+};

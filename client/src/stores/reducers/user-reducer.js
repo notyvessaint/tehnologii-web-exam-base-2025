@@ -37,7 +37,7 @@ export default function userReducer(state = initialState, action) {
         loading: false,
         error: action.payload || action.error || 'User auth error'
       }
-
+      
     default:
       return state
   }

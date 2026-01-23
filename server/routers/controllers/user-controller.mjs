@@ -31,7 +31,39 @@ const suggestUser = async (req, res, next) => {
   }
 }
 
+// REST
+const getAllUsers = async (req, res, next) => {
+  try {
+    const pageSizeRaw = req.query.pageSize;
+    const pageNumberRaw = req.query.pageNumber;
+
+    let pageSize = Number(pageSizeRaw ?? 10);
+    let pageNumber = Number(pageNumberRaw ?? 1);
+
+    if (!Number.isInteger(pageSize) || pageSize <= 0) pageSize = 10;
+    if (!Number.isInteger(pageNumber) || pageNumber <= 0) pageNumber = 1;
+
+    const limit = pageSize;
+    const offset = (pageNumber - 1) * pageSize;
+
+    const { rows, count } = await models.User.findAndCountAll({
+      attributes: ["id", "email", "type"],
+      limit,
+      offset,
+      order: [["id", "ASC"]],
+    });
+
+    res.status(200).json({
+      data: rows,
+      count,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export default {
   getUserProfile,
-  suggestUser
+  suggestUser,
+  getAllUsers
 }

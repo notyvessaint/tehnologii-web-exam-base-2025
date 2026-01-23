@@ -1,5 +1,5 @@
 import './TaskList.css'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
 import Task from './Task'
@@ -11,6 +11,9 @@ const taskDataSelector = state => state.task.data
 const userIdSelector = state => state.user.data.id
 
 const TaskList = () => {
+  {/* Simple */}
+  const [statusFilter, setStatusFilter] = useState('all');
+
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const params = useParams()
@@ -31,6 +34,12 @@ const TaskList = () => {
     loadTasks()
   }, [dispatch, userId, params.pid])
 
+  {/* Simple */}
+  const filteredItems = tasks.filter(task => {
+    if (statusFilter === 'all') return true;
+    return task.status === statusFilter;
+  });
+
   return (
     <div className='task-list'>
       <h1>Task list</h1>
@@ -43,10 +52,20 @@ const TaskList = () => {
             <th>
               Description
             </th>
+            {/* Simple */}
+            <th>
+              Filter
+              <select id="statusFilter" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+                <option value="all">All</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+              </select>
+            </th>
           </tr>
         </thead>
         <tbody>
-          {tasks.map(task => (
+          {/* Simple */}
+          {filteredItems.map(task => (
             <Task key={task.id} task={task} />
           ))}
         </tbody>

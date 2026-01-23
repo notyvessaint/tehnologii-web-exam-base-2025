@@ -17,6 +17,8 @@ app.use(express.json())
 // routers
 app.use('/auth', routers.auth)
 app.use('/api', routers.api)
+// REST
+app.use('/api/admin', routers.admin)
 
 // error middleware
 app.use(middleware.genericError)
