@@ -37,14 +37,22 @@ const getAllProjects = async (req, res, next) => {
     })
     const data = await models.Project.findAll({
       ...query,
-      include: {
-        model: models.Permission,
-        where: {
-          forUser: req.params.uid,
-          type: 'project'
+      // Simple
+      include: [
+        {
+          model: models.Permission,
+          where: {
+            forUser: req.params.uid,
+            type: 'project'
+          },
+          required: false
         },
-        required: false
-      }
+        {
+          model: models.User,
+          attributes: ['id', 'email'],
+          required: false
+        }
+      ]
     })
     res.status(200).json({ data, count })
   } catch (err) {
@@ -117,10 +125,67 @@ const deleteOwnedProject = async (req, res, next) => {
   }
 }
 
+// REST
+const shareOwnedProject = async (req, res, next) => {
+  try {
+    const { targetUserId, rights } = req.body
+
+    if (targetUserId === undefined || rights === undefined) {
+      return res.status(400).json({ message: 'Invalid request body' })
+    }
+
+    if (String(targetUserId) === String(req.params.uid)) {
+      return res.status(400).json({ message: 'Cannot share project with yourself' })
+    }
+
+    if (!Array.isArray(rights)) {
+      return res.status(400).json({ message: 'Invalid rights array' })
+    }
+
+    const normalized = [...new Set(rights)].sort()
+    const isReadOnly = normalized.length === 1 && normalized[0] === 'read'
+    const isReadWrite = normalized.length === 2 && normalized[0] === 'read' && normalized[1] === 'write'
+
+    if (!isReadOnly && !isReadWrite) {
+      return res.status(400).json({ message: 'Invalid rights array' })
+    }
+
+    const project = await models.Project.findByPk(req.params.pid)
+    if (!project) {
+      return res.status(404).json({ message: 'Project not found' })
+    }
+
+    const existing = await models.Permission.findOne({
+      where: {
+        forResource: req.params.pid,
+        forUser: targetUserId,
+        type: 'project'
+      }
+    })
+
+    if (existing) {
+      await existing.update({ rights: normalized })
+    } else {
+      await models.Permission.create({
+        forResource: req.params.pid,
+        forUser: targetUserId,
+        type: 'project',
+        rights: normalized
+      })
+    }
+
+    return res.status(201).json({ message: 'Project shared' })
+  } catch (err) {
+    next(err)
+  }
+}
+
+
 export default {
   getAllProjects,
   getOneOwnedProject,
   createOwnedProject,
   updateOwnedProject,
-  deleteOwnedProject
+  deleteOwnedProject,
+  shareOwnedProject
 }

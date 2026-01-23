@@ -35,7 +35,8 @@ User.hasOne(Task)
 
 try {
   await sequelize.sync({
-    alter: true
+    // Simple
+    // alter: true
   })
 } catch (err) {
   console.warn(err)

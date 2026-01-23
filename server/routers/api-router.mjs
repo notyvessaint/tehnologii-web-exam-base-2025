@@ -11,6 +11,8 @@ apiRouter.get('/users/:uid/projects/:pid', controllers.project.getOneOwnedProjec
 apiRouter.post('/users/:uid/projects', controllers.project.createOwnedProject)
 apiRouter.put('/users/:uid/projects/:pid', middleware.getPermMiddleware('pid', ['write']), controllers.project.updateOwnedProject)
 apiRouter.delete('/users/:uid/projects/:pid', middleware.getPermMiddleware('pid', ['write']), controllers.project.deleteOwnedProject)
+// REST
+apiRouter.post('/users/:uid/projects/:pid/share', middleware.getPermMiddleware('pid', ['write']), controllers.project.shareOwnedProject)
 
 // task endpoints
 apiRouter.get('/users/:uid/projects/:pid/tasks', controllers.task.getAllTasksForProject)

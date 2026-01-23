@@ -2,11 +2,12 @@ import React, { useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { updateProject, deleteProject } from '../../../stores/actions/project-actions'
+import permission from '../../../../../server/models/permission.mjs'
 
 // selectors
 const userIdSelector = state => state.user.data.id
 
-const Project = ({ project }) => {
+const Project = ({ project, onOpenShare }) => {
   const [isEditing, setIsEditing] = useState(false)
   const [name, setName] = useState(project.name)
   const [description, setDescription] = useState(project.description)
@@ -14,6 +15,11 @@ const Project = ({ project }) => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const userId = useSelector(userIdSelector)
+
+  // Simple
+  const isOwner = project.userId === userId
+  const isShared = !isOwner && !!project.permission
+  const rights = project.permission?.rights || []
 
   const handleSave = async () => {
     const action = await updateProject(userId, project.id, {
@@ -41,6 +47,21 @@ const Project = ({ project }) => {
                   value={name}
                   onChange={e => setName(e.target.value)}
                 />
+                {/* Simple */}
+                <div>
+                  Owner: <span>{project.user?.email || 'Unknown'}</span>
+                  {isOwner ? <span> Owner</span> : null}
+                  {isShared ? <span> Shared</span> : null}
+                </div>
+
+                {isShared && (
+                  <div>
+                    Permissions:
+                    {rights.includes('read') && <span>read</span>}
+                    {rights.includes('write') && <span>write</span>}
+                    {!rights.length && <span>none</span>}
+                  </div>
+                )}
               </td>
               <td>
                 <input
@@ -57,7 +78,23 @@ const Project = ({ project }) => {
             )
           : (
             <>
-              <td>{project.name}</td>
+              <td>{project.name}
+                {/* Simple */}
+                <div>
+                  Owner: <span>{project.user?.email || 'Unknown'}</span>
+                  {isOwner ? <span> Owner</span> : null}
+                  {isShared ? <span> Shared</span> : null}
+                </div>
+
+                {isShared && (
+                  <div>
+                    Permissions:
+                    {rights.includes('read') && <span>read</span>}
+                    {rights.includes('write') && <span>write</span>}
+                    {!rights.length && <span>none</span>}
+                  </div>
+                )}
+              </td>
               <td>{project.description}</td>
               <td>
                 {
@@ -78,6 +115,13 @@ const Project = ({ project }) => {
                 >
                   Tasks
                 </button>
+
+                {/* REACT */}
+                {isOwner && (
+                  <button onClick={() => onOpenShare(project)}>
+                    Share
+                  </button>
+                )}
               </td>
             </>
             )

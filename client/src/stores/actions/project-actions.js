@@ -137,3 +137,27 @@ export const deleteProject = async (userId, id) => {
     }
   }
 }
+
+// REACT
+export const shareProject = async (userId, projectId, { targetUserId, rights }) => {
+  const token = store.getState().user.data.token
+
+  return {
+    type: 'SHARE_PROJECT',
+    payload: async () => {
+      const response = await fetch(`${SERVER}/api/users/${userId}/projects/${projectId}/share`, {
+        method: 'post',
+        headers: {
+          'Content-Type': 'application/json',
+          authorization: token
+        },
+        body: JSON.stringify({ targetUserId, rights })
+      })
+
+      if (!response.ok) throw response
+
+      // expected: {message:'Project shared'}
+      return response.json()
+    }
+  }
+}
