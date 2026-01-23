@@ -17,6 +17,8 @@ apiRouter.get('/users/:uid/projects/:pid/tasks', controllers.task.getAllTasksFor
 apiRouter.get('/users/:uid/projects/:pid/tasks/:tid', controllers.task.getOneTaskForProject)
 apiRouter.post('/users/:uid/projects/:pid/tasks', middleware.getPermMiddleware('pid', ['write']), controllers.task.createOwnedTaskForProject)
 apiRouter.put('/users/:uid/projects/:pid/tasks/:tid', middleware.getPermMiddleware('pid', ['write']), controllers.task.updateOwnedTaskForProject)
+// REST
+apiRouter.put('/users/:uid/projects/:pid/tasks/:tid/priority', middleware.getPermMiddleware('pid', ['write']), controllers.task.updateOwnedTaskPriorityForProject)
 apiRouter.delete('/users/:uid/projects/:pid/tasks/:tid', middleware.getPermMiddleware('pid', ['write']), controllers.task.deleteOwnedTaskForProject)
 apiRouter.post('/users/:uid/projects/:pid/tasks/:tid/assignments', middleware.getPermMiddleware('pid', ['write']), controllers.task.assignTaskToUser)
 apiRouter.put('/users/:uid/projects/:pid/tasks/:tid/status', middleware.assignedTaskMiddleware, controllers.task.updateAssignedTaskStatus)

@@ -12,6 +12,11 @@ const getAllTasksForProject = async (req, res, next) => {
       	projectId: req.params.pid
      	}
     }
+    // REACT
+    if (req.query.pageSize && req.query.pageNumber) {
+      query.limit = req.query.pageSize
+      query.offset = parseInt(req.query.pageSize) * parseInt(req.query.pageNumber)
+    }
     const count = await models.Task.count({
       ...filterQuery,
       include: {
@@ -191,6 +196,38 @@ const updateAssignedTaskStatus = async (req, res, next) => {
   }
 }
 
+// REST
+const updateOwnedTaskPriorityForProject = async (req, res, next) => {
+  try {
+    const { priority } = req.body;
+
+    if (priority === undefined) {
+      return res.status(400).json({ message: "priority is required" });
+    }
+
+    const allowed = ["low", "medium", "high"];
+    if (!allowed.includes(priority)) {
+      return res.status(400).json({ message: "priority must be low, medium or high" });
+    }
+
+    const task = await models.Task.findOne({
+      where: {
+        id: req.params.tid,
+        projectId: req.params.pid
+      }
+    })
+
+    if (!task) {
+      return res.status(404).json({ message: 'Task not found' })
+    }
+
+    await task.update({ priority })
+    res.status(200).json(task)
+  } catch (err) {
+    next(err)
+  }
+}
+
 export default {
   getAllTasksForProject,
   getOneTaskForProject,
@@ -198,5 +235,6 @@ export default {
   updateOwnedTaskForProject,
   deleteOwnedTaskForProject,
   assignTaskToUser,
-  updateAssignedTaskStatus
+  updateAssignedTaskStatus,
+  updateOwnedTaskPriorityForProject
 }
