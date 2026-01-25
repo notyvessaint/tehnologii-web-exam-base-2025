@@ -12,6 +12,8 @@ import TaskForm from '../TaskForm'
 import TaskDetails from '../TaskDetails'
 import Dashboard from '../Dashboard'
 import ErrorDisplay from '../ErrorDisplay'
+import CommentList from '../CommentList'
+import CommentForm from '../CommentForm'
 
 import { logout } from '../../stores/actions/user-actions'
 
@@ -97,6 +99,22 @@ const App = () => {
             element={
               <AuthGuard isAuthenticated={isAuthenticated}>
                 <TaskDetails />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/projects/:pid/tasks/:tid/comments'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <CommentList />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/projects/:pid/tasks/:tid/comments/:cid'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <CommentForm />
               </AuthGuard>
             }
           />

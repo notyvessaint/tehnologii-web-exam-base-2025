@@ -21,7 +21,7 @@ export default (sequelize, DataTypes) => {
       allowNull: false
     },
     type: {
-      type: DataTypes.ENUM('task', 'project'),
+      type: DataTypes.ENUM('task', 'project', 'comment'),
       allowNull: false
     },
     rights: {

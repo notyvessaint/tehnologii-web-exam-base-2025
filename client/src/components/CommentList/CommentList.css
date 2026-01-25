@@ -1,0 +1,27 @@
+.comment-list {
+  padding: 20px;
+}
+
+.comment-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comment-list th,
+.comment-list td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.comment-list th {
+  background-color: #f2f2f2;
+}
+
+.comment-list .footer {
+  margin-top: 20px;
+}
+
+.comment-list .footer button {
+  margin-right: 10px;
+}
