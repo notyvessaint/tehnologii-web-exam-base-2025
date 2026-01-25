@@ -14,9 +14,17 @@ const Dashboard = () => {
       <h1>Dashboard for {userType}</h1>
 
       {userType === 'admin' && (
-        <div>
-          TODO
-        </div>
+        <>
+          <div>
+            <Link to='/users'>Users</Link>
+          </div>
+          <div>
+            <Link to='/task-statuses'>Task statuses</Link>
+          </div>
+          <div>
+            <Link to='/user-groups'>User Groups</Link>
+          </div>
+        </>
       )}
 
       {userType === 'regular' && (

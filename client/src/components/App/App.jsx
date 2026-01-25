@@ -11,6 +11,14 @@ import TaskList from '../TaskList'
 import TaskForm from '../TaskForm'
 import TaskDetails from '../TaskDetails'
 import Dashboard from '../Dashboard'
+import CommentList from '../CommentList'
+import CommentForm from '../CommentForm'
+import UserList from '../UserList'
+import UserForm from '../UserForm'
+import TaskStatusList from '../TaskStatusList'
+import TaskStatusForm from '../TaskStatusForm'
+import UserGroupList from '../UserGroupList'
+import UserGroupForm from '../UserGroupForm'
 import ErrorDisplay from '../ErrorDisplay'
 
 import { logout } from '../../stores/actions/user-actions'
@@ -60,6 +68,15 @@ const App = () => {
           />
 
           <Route
+            path='/dashboard/:type'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <Dashboard />
+              </AuthGuard>
+            }
+          />
+
+          <Route
             path='/projects'
             element={
               <AuthGuard isAuthenticated={isAuthenticated}>
@@ -97,6 +114,70 @@ const App = () => {
             element={
               <AuthGuard isAuthenticated={isAuthenticated}>
                 <TaskDetails />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/projects/:pid/tasks/:tid/comments'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <CommentList />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/projects/:pid/tasks/:tid/comments/new'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <CommentForm />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/users'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <UserList />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/users/new'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <UserForm />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/task-statuses'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <TaskStatusList />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/task-statuses/new'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <TaskStatusForm />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/user-groups'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <UserGroupList />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path='/user-groups/new'
+            element={
+              <AuthGuard isAuthenticated={isAuthenticated}>
+                <UserGroupForm />
               </AuthGuard>
             }
           />
