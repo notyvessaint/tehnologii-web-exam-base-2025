@@ -1,0 +1,19 @@
+.task-status-list {
+  padding: 20px;
+}
+
+.task-status-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-status-list th,
+.task-status-list td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.task-status-list .footer {
+  margin-top: 20px;
+}
