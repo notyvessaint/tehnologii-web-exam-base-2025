@@ -10,6 +10,9 @@ const login = async (req, res, next) => {
       }
     })
     if (user) {
+      if (!user.enabled) {
+        return res.status(401).json({ message: 'Invalid email or password' })
+      }
       const isPasswordValid = await bcrypt.compare(req.body.password, user.passwordHash)
       if (isPasswordValid) {
         const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET)

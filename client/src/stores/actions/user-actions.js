@@ -50,3 +50,126 @@ export const logout = async () => {
     }
   }
 }
+
+export const getAllUsers = async () => {
+  const token = store.getState().user.data.token
+
+  return {
+    type: 'GET_ALL_USERS',
+    payload: async () => {
+      const response = await fetch(`${SERVER}/admin/users`, {
+        headers: {
+          authorization: token
+        }
+      })
+
+      if (!response.ok) {
+        throw response
+      }
+
+      return response.json()
+    }
+  }
+}
+
+export const createUser = async (user) => {
+  const token = store.getState().user.data.token
+
+  return {
+    type: 'CREATE_USER',
+    payload: async () => {
+      const response = await fetch(`${SERVER}/admin/users`, {
+        method: 'post',
+        headers: {
+          'Content-Type': 'application/json',
+          authorization: token
+        },
+        body: JSON.stringify(user)
+      })
+
+      if (!response.ok) {
+        throw response
+      }
+
+      const newUser = await response.json()
+      const listResponse = await fetch(`${SERVER}/admin/users`, {
+        headers: {
+          authorization: token
+        }
+      })
+
+      if (!listResponse.ok) {
+        throw listResponse
+      }
+
+      return listResponse.json()
+    }
+  }
+}
+
+export const updateUser = async (userId, user) => {
+  const token = store.getState().user.data.token
+
+  return {
+    type: 'UPDATE_USER',
+    payload: async () => {
+      const response = await fetch(`${SERVER}/admin/users/${userId}`, {
+        method: 'put',
+        headers: {
+          'Content-Type': 'application/json',
+          authorization: token
+        },
+        body: JSON.stringify(user)
+      })
+
+      if (!response.ok) {
+        throw response
+      }
+
+      const updatedUser = await response.json()
+      const listResponse = await fetch(`${SERVER}/admin/users`, {
+        headers: {
+          authorization: token
+        }
+      })
+
+      if (!listResponse.ok) {
+        throw listResponse
+      }
+
+      return listResponse.json()
+    }
+  }
+}
+
+export const deleteUser = async (userId) => {
+  const token = store.getState().user.data.token
+
+  return {
+    type: 'DELETE_USER',
+    payload: async () => {
+      const response = await fetch(`${SERVER}/admin/users/${userId}`, {
+        method: 'delete',
+        headers: {
+          authorization: token
+        }
+      })
+
+      if (!response.ok) {
+        throw response
+      }
+
+      const listResponse = await fetch(`${SERVER}/admin/users`, {
+        headers: {
+          authorization: token
+        }
+      })
+
+      if (!listResponse.ok) {
+        throw listResponse
+      }
+
+      return listResponse.json()
+    }
+  }
+}

@@ -24,6 +24,10 @@ export default (sequelize, DataTypes) => {
     type: {
       type: DataTypes.ENUM('admin', 'regular'),
       allowNull: false
+    },
+    enabled: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true
     }
   })
 }

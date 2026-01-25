@@ -21,6 +21,13 @@ apiRouter.delete('/users/:uid/projects/:pid/tasks/:tid', middleware.getPermMiddl
 apiRouter.post('/users/:uid/projects/:pid/tasks/:tid/assignments', middleware.getPermMiddleware('pid', ['write']), controllers.task.assignTaskToUser)
 apiRouter.put('/users/:uid/projects/:pid/tasks/:tid/status', middleware.assignedTaskMiddleware, controllers.task.updateAssignedTaskStatus)
 
+// comments
+apiRouter.get('/users/:uid/projects/:pid/tasks/:tid/comments', controllers.comment.getAllCommentsForTask)
+apiRouter.get('/users/:uid/projects/:pid/tasks/:tid/comments/:cid', controllers.comment.getOneCommentForTask)
+apiRouter.post('/users/:uid/projects/:pid/tasks/:tid/comments', controllers.comment.createOwnedCommentForTask)
+apiRouter.put('/users/:uid/projects/:pid/tasks/:tid/comments/:cid', middleware.getPermMiddleware('cid', ['write']), controllers.comment.updateOwnedCommentForTask)
+apiRouter.delete('/users/:uid/projects/:pid/tasks/:tid/comments/:cid', middleware.getPermMiddleware('cid', ['write']), controllers.comment.deleteOwnedCommentForTask)
+
 // get user profile
 apiRouter.get('/users/:uid/profile', controllers.user.getUserProfile)
 

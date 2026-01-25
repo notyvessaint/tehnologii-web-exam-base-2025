@@ -12,9 +12,7 @@ export default async (req, res, next) => {
         token: req.headers.authorization
       }
     })
-    req.user = user
-    if (!user) {
-      // if user is found, add user to request object
+    if (!user || !user.enabled) {
       return res.status(401).json({ message: 'Unauthorized' })
     } 
     req.user = user
